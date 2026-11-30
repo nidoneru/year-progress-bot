@@ -174,7 +174,7 @@ def cmd_dry_run():
     os.makedirs("images", exist_ok=True)
     make_image(now.year, pct, path)
     print(f"image: {path}")
-    print(f"text: {now.year}年は{pct}%経過")
+    print(f"text: 🗓️ {now.year}年は {pct}% 経過 ⏳")
 
 
 def cmd_run():
@@ -195,7 +195,7 @@ def cmd_run():
     channel = find_x_channel()
     if not channel:
         raise SystemExit("X channel not found in Buffer")
-    text = f"{now.year}年は{pct}%経過"
+    text = f"🗓️ {now.year}年は {pct}% 経過 ⏳"
     result = gql(
         CREATE_POST,
         {
