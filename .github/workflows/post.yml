@@ -1,0 +1,40 @@
+name: 年の進捗 bot
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = APIキーとチャンネルの確認だけ / run = 投稿処理"
+        type: choice
+        options:
+          - check
+          - run
+        default: check
+
+permissions:
+  contents: write
+
+concurrency:
+  group: year-progress
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Pillow
+        run: pip install pillow
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Run
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python post.py ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'run' }}
