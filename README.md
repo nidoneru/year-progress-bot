@@ -1,5 +1,3 @@
-# year-progress-bot
-
 ## この bot について
 
 - 投稿先: [@yearprogress_jp](https://x.com/yearprogress_jp)
