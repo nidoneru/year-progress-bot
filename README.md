@@ -14,4 +14,4 @@
 - `check`: API キーとチャンネルの確認だけ。投稿しません。
 - `run`: 通常の投稿処理。
 
-画像の「年」と数字は、しっぽり明朝 Bold で描いています（`ShipporiMincho-Bold.ttf`、SIL Open Font License 1.1）。
+画像の「年」と数字は、しっぽり明朝 Bold で描いています（`ShipporiMincho-Bold.ttf`、[SIL Open Font License 1.1](https://spdx.org/licenses/OFL-1.1.html)）。
