@@ -116,8 +116,10 @@ def find_x_channel():
     return None
 
 
-def make_image(year, pct, path):
+def make_image(now, pct, path):
     from PIL import Image, ImageDraw, ImageFont
+
+    year = now.year
 
     width, height = 1600, 900
     bg = (34, 34, 104)
@@ -126,9 +128,11 @@ def make_image(year, pct, path):
     white = (255, 255, 255)
     im = Image.new("RGB", (width, height), bg)
     d = ImageDraw.Draw(im)
-    font_year = ImageFont.truetype(FONT_FILE, 110)
+    font_year = ImageFont.truetype(FONT_FILE, 100)
     font_pct = ImageFont.truetype(FONT_FILE, 250)
-    d.text((width // 2, 110), f"{year}年", font=font_year, fill=white, anchor="ma")
+    weekday = "月火水木金土日"[now.weekday()]
+    date_text = f"{year}年{now.month}月{now.day}日（{weekday}）"
+    d.text((width // 2, 110), date_text, font=font_year, fill=white, anchor="ma")
     bx0, bx1, by0, by1 = 200, 1400, 390, 480
     radius = (by1 - by0) // 2
     d.rounded_rectangle((bx0, by0, bx1, by1), radius=radius, fill=track)
@@ -172,7 +176,7 @@ def cmd_dry_run():
     print(f"progress: {pct}%  last posted: {state['last_posted_percent']}%")
     path = f"images/bar-{now.year}-{pct:03d}.png"
     os.makedirs("images", exist_ok=True)
-    make_image(now.year, pct, path)
+    make_image(now, pct, path)
     print(f"image: {path}")
     print(f"text: 🗓️ {now.year}年は {pct}% 経過 ⏳")
 
@@ -188,7 +192,7 @@ def cmd_run():
         return
     img = f"images/bar-{now.year}-{pct:03d}.png"
     os.makedirs("images", exist_ok=True)
-    make_image(now.year, pct, img)
+    make_image(now, pct, img)
     commit_push([img], f"バー画像を追加（{now.year}年 {pct}%）")
     sha = subprocess.check_output(["git", "rev-parse", "HEAD"]).decode().strip()
     image_url = f"{REPO_RAW}/{sha}/{img}"
