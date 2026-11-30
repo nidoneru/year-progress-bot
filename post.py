@@ -14,7 +14,6 @@ Buffer 経由で X に投稿する。
 """
 
 import json
-import math
 import os
 import subprocess
 import sys
@@ -48,9 +47,12 @@ def now_jst():
 
 
 def progress_percent(now):
+    # 日数ベース: その日が年の何日目かで計算する（日付が変わると切り替わる）
     start = datetime(now.year, 1, 1, tzinfo=JST)
     end = datetime(now.year + 1, 1, 1, tzinfo=JST)
-    return math.floor((now - start) / (end - start) * 100)
+    days_total = (end - start).days
+    day_of_year = (now.date() - start.date()).days + 1
+    return day_of_year * 100 // days_total
 
 
 def load_state(year):
