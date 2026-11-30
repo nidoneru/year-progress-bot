@@ -1,4 +1,4 @@
-name: 今年の進捗 bot
+name: year-progress-bot
 
 on:
   schedule:
