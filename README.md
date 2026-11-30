@@ -1,5 +1,7 @@
 # year-progress-bot
 
+## この bot について
+
 - 投稿先: [@yearprogress_jp](https://x.com/yearprogress_jp)
 - 投稿内容: 「🗓️ ○年は ○% 経過 ⏳」（画像付き）
 - 実行: GitHub Actions（6時間ごと）。% が増えたときだけ投稿します。1% は約3.65日なので、年100回ほどの投稿になります。
