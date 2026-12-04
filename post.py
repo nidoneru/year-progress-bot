@@ -55,6 +55,16 @@ def progress_percent(now):
     return day_of_year * 100 // days_total
 
 
+def post_text(now, pct):
+    # 残り日数は今日を含まない（明日〜12月31日まで）。12月31日は残り0日。
+    start = datetime(now.year, 1, 1, tzinfo=JST)
+    end = datetime(now.year + 1, 1, 1, tzinfo=JST)
+    days_total = (end - start).days
+    day_of_year = (now.date() - start.date()).days + 1
+    remaining = days_total - day_of_year
+    return f"{now.year}年は {pct}% 経過\n残り{remaining}日です"
+
+
 def load_state(year):
     try:
         with open(STATE_FILE, encoding="utf-8") as f:
@@ -178,7 +188,7 @@ def cmd_dry_run():
     os.makedirs("images", exist_ok=True)
     make_image(now, pct, path)
     print(f"image: {path}")
-    print(f"text: 🗓️ {now.year}年は {pct}% 経過 ⏳")
+    print(f"text: {post_text(now, pct)}")
 
 
 def cmd_run():
@@ -199,7 +209,7 @@ def cmd_run():
     channel = find_x_channel()
     if not channel:
         raise SystemExit("X channel not found in Buffer")
-    text = f"🗓️ {now.year}年は {pct}% 経過 ⏳"
+    text = post_text(now, pct)
     result = gql(
         CREATE_POST,
         {
