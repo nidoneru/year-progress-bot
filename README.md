@@ -8,4 +8,4 @@
 - バーの画像は `images/` に生成し、先に commit してから、その commit の raw URL を Buffer に渡します（Buffer の API は画像アップロードを受け付けず、公開 URL を参照する方式のため）。
 - 投稿済みの % は `state.json` に記録します。年が変わると自動でリセットされます。
 
-バー画像の文字はすべて、しっぽり明朝 Bold で描いています（`ShipporiMincho-Bold.ttf`、[SIL Open Font License 1.1](https://spdx.org/licenses/OFL-1.1.html)）。アカウントのプロフィールアイコンとヘッダー画像も、同じフォントです。
+画像の文字はすべて、しっぽり明朝 Bold で描いています（`ShipporiMincho-Bold.ttf`、[SIL Open Font License 1.1](https://spdx.org/licenses/OFL-1.1.html)）。
