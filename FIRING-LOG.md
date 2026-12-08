@@ -31,7 +31,7 @@
   - 15:17 ○
   - 21:17 ×
 - 発火時刻：
-  - 00:04:31（[#9](https://github.com/nidoneru/year-progress-bot/actions/runs/47534075401)、手動実行（0時台の定常運用）、93% を投稿）
+  - 00:04:31（[#9](https://github.com/nidoneru/year-progress-bot/actions/runs/47534075401)、手動実行、93% を投稿）
   - 05:27:18（[#10](https://github.com/nidoneru/year-progress-bot/actions/runs/47565500030)）
   - 16:27:47（[#11](https://github.com/nidoneru/year-progress-bot/actions/runs/47622981711)）
 
