@@ -62,7 +62,13 @@ def post_text(now, pct):
     days_total = (end - start).days
     day_of_year = (now.date() - start.date()).days + 1
     remaining = days_total - day_of_year
-    return f"{now.year}年は {pct}% 経過\n残り{remaining}日です"
+    if pct == 0:
+        first = f"{now.year}年が始まりました"
+    elif pct == 100:
+        first = f"{now.year}年の最終日です"
+    else:
+        first = f"{now.year}年は {pct}% 経過"
+    return f"{first}\n残り{remaining}日です"
 
 
 def load_state(year):
