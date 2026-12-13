@@ -1,8 +1,6 @@
 name: year-progress-bot
 
 on:
-  schedule:
-    - cron: "17 */6 * * *"
   workflow_dispatch:
     inputs:
       mode:
