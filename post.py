@@ -223,6 +223,8 @@ def cmd_run():
                 "schedulingType": "automatic",
                 "mode": "shareNow",
                 "assets": [{"image": {"url": image_url}}],
+                # AI生成ラベル（2026-12-23決定。自動投稿のため）
+                "metadata": {"twitter": {"isAiGenerated": True}},
             }
         },
     )["createPost"]
