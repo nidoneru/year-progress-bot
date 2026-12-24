@@ -145,7 +145,7 @@ def make_image(now, pct, path):
     font_year = ImageFont.truetype(FONT_FILE, 100)
     font_pct = ImageFont.truetype(FONT_FILE, 250)
     weekday = "月火水木金土日"[now.weekday()]
-    date_text = f"{year}年{now.month}月{now.day}日（{weekday}）"
+    date_text = f"令和{year - 2018}年{now.month}月{now.day}日（{weekday}）"
     d.text((width // 2, 110), date_text, font=font_year, fill=white, anchor="ma")
     bx0, bx1, by0, by1 = 200, 1400, 390, 480
     radius = (by1 - by0) // 2
